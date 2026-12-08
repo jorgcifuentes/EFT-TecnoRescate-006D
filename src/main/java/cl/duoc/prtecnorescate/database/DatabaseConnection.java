@@ -1,5 +1,6 @@
 package cl.duoc.prtecnorescate.database;
 
+import cl.duoc.prtecnorescate.exception.PersistenciaException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -19,4 +20,15 @@ public class DatabaseConnection {
     public static Connection abrir() throws SQLException {
         return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }
+
+    /** Convierte un SQLException en un mensaje comprensible para el usuario. */
+    public static PersistenciaException traducir(String operacion, SQLException e) {
+        String estadoSql = e.getSQLState();
+        if (estadoSql != null && estadoSql.startsWith("08")) {
+            return new PersistenciaException("No se pudo " + operacion + ": no hay conexión con la base de "
+                    + "datos. Verifique que MySQL esté iniciado.", e);
+        }
+        return new PersistenciaException("No se pudo " + operacion + ": " + e.getMessage(), e);
+    }
+
 }
