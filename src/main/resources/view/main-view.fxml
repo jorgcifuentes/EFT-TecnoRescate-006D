@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane styleClass="fondo" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.prtecnorescate.controller.MainController">
+    <top>
+        <VBox styleClass="cabecera">
+            <Label styleClass="titulo" text="TecnoRescate" />
+            <Label styleClass="subtitulo" text="Solicitudes de recuperación de discos y memorias" />
+        </VBox>
+    </top>
+
+    <left>
+        <VBox prefWidth="170" spacing="10">
+            <padding>
+                <Insets bottom="8" left="20" right="8" top="16" />
+            </padding>
+            <Button maxWidth="Infinity" onAction="#onNueva" prefHeight="58.0" prefWidth="147.0" styleClass="boton-primario" text="Nueva solicitud" />
+            <Button maxWidth="Infinity" onAction="#onEditar" text="Editar" />
+            <Button maxWidth="Infinity" onAction="#onRecargar" text="Recargar" />
+            <Button maxWidth="Infinity" onAction="#onEliminar" styleClass="boton-peligro" text="Eliminar" />
+            <Button maxWidth="Infinity" onAction="#onAvanzar" styleClass="boton-acento" text="Actualizar estado" />
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets bottom="8" left="8" right="20" top="16" />
+            </padding>
+            <TextField fx:id="txtBuscar" promptText="Buscar por código o nombre de la entidad" />
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" prefWidth="127.00001525878906" text="Código" />
+                    <TableColumn fx:id="colTipo" prefWidth="153.0" text="Tipo" />
+                    <TableColumn fx:id="colEntidad" prefWidth="300" text="Entidad" />
+                    <TableColumn fx:id="colEstado" prefWidth="120" text="Estado" />
+                    <TableColumn fx:id="colValor" prefWidth="120" text="Valor" />
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                </columnResizePolicy>
+            </TableView>
+            <Label fx:id="lblDetalle" styleClass="detalle" text="Seleccione una solicitud para ver su resumen." wrapText="true" />
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="barra-estado">
+            <Label fx:id="lblEstado" maxWidth="Infinity" styleClass="mensaje-info" wrapText="true" HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblTotal" styleClass="total" />
+        </HBox>
+    </bottom>
+</BorderPane>
