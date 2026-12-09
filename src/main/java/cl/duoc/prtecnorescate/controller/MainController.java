@@ -32,8 +32,8 @@ import javafx.stage.Stage;
 /** Vista principal: lista, busca, edita, avanza de estado y elimina solicitudes. */
 public class MainController {
 
-    private static final String CSS = "/cl/duoc/prtecnorescate/css/estilos.css";
-    private static final String FORMULARIO = "/cl/duoc/prtecnorescate/view/form-view.fxml";
+    private static final String CSS = "/css/estilos.css";
+    private static final String FORMULARIO = "/view/form-view.fxml";
 
     @FXML private TextField txtBuscar;
     @FXML private TableView<OrdenRecuperacion> tabla;
