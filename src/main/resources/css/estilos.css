@@ -1,0 +1,118 @@
+/* TecnoRescate · tema I1
+   Azul pizarra (equipos y laboratorio), verde azulado (datos recuperados),
+   ámbar (señal de rescate) y rojo solo para acciones destructivas. */
+
+.root {
+    -tr-pizarra: #12263A;
+    -tr-pizarra-claro: #1D3A56;
+    -tr-teal: #14998C;
+    -tr-teal-oscuro: #0F7A70;
+    -tr-ambar: #F2A81D;
+    -tr-ambar-oscuro: #D18F10;
+    -tr-rojo: #C0392B;
+    -tr-fondo: #EDF2F6;
+    -tr-borde: #C5D2DD;
+    -tr-texto: #1B2B3A;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -tr-texto;
+}
+
+.fondo { -fx-background-color: -tr-fondo; }
+
+/* Cabecera */
+.cabecera {
+    -fx-background-color: -tr-pizarra;
+    -fx-padding: 16 24 14 24;
+    -fx-border-color: -tr-ambar;
+    -fx-border-width: 0 0 3 0;
+}
+.titulo { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white; }
+.subtitulo { -fx-font-size: 13px; -fx-text-fill: #A9C0D3; }
+.titulo-formulario { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: -tr-pizarra; }
+.seccion {
+    -fx-font-weight: bold;
+    -fx-text-fill: -tr-teal-oscuro;
+    -fx-padding: 8 0 0 0;
+}
+
+/* Campos */
+.text-field, .combo-box-base {
+    -fx-background-color: white;
+    -fx-border-color: -tr-borde;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 5 8 5 8;
+}
+.text-field:focused, .combo-box-base:focused {
+    -fx-border-color: -tr-teal;
+    -fx-effect: dropshadow(gaussian, rgba(20,153,140,0.35), 6, 0, 0, 0);
+}
+.text-field:disabled, .combo-box-base:disabled, .check-box:disabled {
+    -fx-opacity: 0.55;
+    -fx-background-color: #DDE5EC;
+}
+.combo-box-base { -fx-padding: 0; }
+.combo-box .list-cell { -fx-padding: 5 8 5 8; }
+.check-box:selected .mark { -fx-background-color: -tr-teal; }
+.check-box:selected .box { -fx-border-color: -tr-teal; }
+
+/* Botones */
+.button {
+    -fx-background-color: white;
+    -fx-border-color: -tr-borde;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-text-fill: -tr-pizarra;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: #E1EAF1; }
+.button:focused { -fx-border-color: -tr-teal; }
+.boton-primario { -fx-background-color: -tr-teal; -fx-border-color: -tr-teal; -fx-text-fill: white; -fx-font-weight: bold; }
+.boton-primario:hover { -fx-background-color: -tr-teal-oscuro; }
+.boton-acento { -fx-background-color: -tr-ambar; -fx-border-color: -tr-ambar; -fx-text-fill: -tr-pizarra; -fx-font-weight: bold; }
+.boton-acento:hover { -fx-background-color: -tr-ambar-oscuro; }
+.boton-peligro { -fx-text-fill: -tr-rojo; -fx-border-color: -tr-rojo; }
+.boton-peligro:hover { -fx-background-color: #F8E3E0; }
+
+/* Tabla */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: -tr-borde;
+    -fx-selection-bar: #CFEBE8;
+    -fx-selection-bar-non-focused: #DDEFED;
+}
+.table-view .column-header-background { -fx-background-color: -tr-pizarra; }
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: -tr-pizarra;
+    -fx-border-color: -tr-pizarra-claro;
+}
+.table-view .column-header .label { -fx-text-fill: white; -fx-font-weight: bold; }
+.table-row-cell:odd { -fx-background-color: #F6F9FB; }
+.table-row-cell:selected { -fx-background-color: #CFEBE8; }
+.table-row-cell:selected .table-cell { -fx-text-fill: -tr-pizarra; }
+.table-cell { -fx-alignment: CENTER_LEFT; -fx-padding: 4 8 4 8; }
+
+/* Barra inferior y mensajes */
+.detalle {
+    -fx-background-color: white;
+    -fx-border-color: -tr-teal;
+    -fx-border-width: 0 0 0 4;
+    -fx-padding: 8 12 8 12;
+}
+.barra-estado {
+    -fx-background-color: white;
+    -fx-border-color: -tr-borde;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 8 20 8 20;
+}
+.total { -fx-font-weight: bold; -fx-text-fill: -tr-pizarra; }
+.mensaje-info { -fx-text-fill: #4B6174; }
+.mensaje-ok { -fx-text-fill: -tr-teal-oscuro; -fx-font-weight: bold; }
+.mensaje-error { -fx-text-fill: -tr-rojo; -fx-font-weight: bold; }
+
+/* Diálogos */
+.dialog-pane { -fx-background-color: -tr-fondo; }
+.dialog-pane > .header-panel { -fx-background-color: -tr-pizarra; }
+.dialog-pane > .header-panel .label { -fx-text-fill: white; -fx-font-weight: bold; }
